@@ -58,6 +58,20 @@
 - Completed the exact 5,000-word production recovery across 10 sections, producing 16 questions and 10 grounded understanding signals with refresh persistence.
 - Deployed Worker version `3cc22e46-b4a0-431a-8d79-77fd931a9807` without changing any DNS record.
 
+## 2026-07-27: Hackathon Demo Preparation
+
+- Replaced the outdated technical walkthrough with a judge-oriented demonstration
+  script aligned to Technical Execution, Innovation, Challenge Fit, Feasibility, and
+  Real-World Impact.
+- Timed the primary narration at 338 words, leaving a practical safety margin below the
+  three-minute submission limit.
+- Based the demonstration on the verified live Iron Crag run and the current one-input
+  production experience.
+- Added shot direction, honest live-run labelling, privacy safeguards, capture
+  requirements, and a final publication checklist.
+- Kept the IBM Bob narration explicitly incomplete until genuine, non-sensitive Bob
+  evidence is captured and the spoken claim can match it exactly.
+
 ## Remaining Owner-Controlled Work
 
 - Add genuine IBM Bob evidence only after it exists. The repository deliberately contains no fabricated Bob artifacts.
