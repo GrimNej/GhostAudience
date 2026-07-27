@@ -1,5 +1,5 @@
 import { MessageCircleQuestion, Plus } from "lucide-react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet } from "react-router";
 import { ThemeToggle } from "../theme/ThemeToggle";
 
 export function AppShell(): JSX.Element {

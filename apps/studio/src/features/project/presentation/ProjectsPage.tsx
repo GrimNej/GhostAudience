@@ -1,6 +1,6 @@
 import { Plus, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router";
 
 import { createDemoProject } from "../data/demo-project";
 import { useProjectRepository, useProjects } from "../data/useProjects";

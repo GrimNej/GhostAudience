@@ -1,5 +1,5 @@
 import { EMPTY_INTENT_CONTRACT } from "@ghost-audience/domain";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { useAnalysisController } from "../../analysis/data/use-analysis-controller";
 import { useCapabilities } from "../../analysis/data/use-capabilities";
 import { useIntentActions } from "../../intent/data/use-intent-actions";

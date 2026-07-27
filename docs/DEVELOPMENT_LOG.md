@@ -71,6 +71,13 @@
   requirements, and a final publication checklist.
 - Kept the IBM Bob narration explicitly incomplete until genuine, non-sensitive Bob
   evidence is captured and the spoken claim can match it exactly.
+- Responded to two high-severity advisories published during the documentation release
+  by migrating from React Router DOM 7.18.1 to React Router 8.3.0 and pinning the
+  patched `brace-expansion` 5.0.8 release.
+- Revalidated the migration with a zero-advisory dependency audit, 97 TypeScript tests,
+  a production build, and all 16 desktop and mobile browser checks.
+- Removed a Firefox-only reload timing race from the recovery test by waiting for the
+  navigation commit before asserting the restored report.
 
 ## Remaining Owner-Controlled Work
 

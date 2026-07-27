@@ -13,7 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useState } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router";
 import { useQuestionReviewRepository } from "../../question-review/data/use-question-review-repository";
 import { QuestionDetail } from "../../question-review/presentation/QuestionDetail";
 import { downloadTextFile } from "../../report/data/download-text";

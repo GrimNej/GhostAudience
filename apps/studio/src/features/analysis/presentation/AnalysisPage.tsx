@@ -7,7 +7,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router";
 import type { RunRecord } from "../../../infrastructure/db/records";
 import { useProject } from "../../project/presentation/useProject";
 import type { AnalysisController } from "../data/analysis-controller";

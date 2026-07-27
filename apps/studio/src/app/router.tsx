@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
 
 import { AppShell } from "../design-system/layout/AppShell";
 import { AnalysisPage } from "../features/analysis/presentation/AnalysisPage";

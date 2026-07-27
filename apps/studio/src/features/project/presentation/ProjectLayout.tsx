@@ -1,5 +1,5 @@
 import { Check, FileText, MessageCircleQuestion, Sparkles } from "lucide-react";
-import { Navigate, NavLink, Outlet, useParams } from "react-router-dom";
+import { Navigate, NavLink, Outlet, useParams } from "react-router";
 
 import { useProject } from "./useProject";
 
