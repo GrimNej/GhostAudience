@@ -23,6 +23,9 @@ The product now follows one clear promise: add any substantial text, run one aud
 - Passed 16 browser tests across Chromium, Firefox, WebKit, and mobile Chromium.
 - Passed the Studio coverage gate at 90.13% statements, 80.53% branches, 88.23% functions, and 92.64% lines.
 - Passed the hosted GitHub Actions CI, Security, and Submission Gate workflows for reliability head `b6e9ef6`.
+- Migrated to React Router 8.3.0 and pinned `brace-expansion` 5.0.8 after two new high-severity advisories were published.
+- Passed the final zero-advisory audit and hosted CI, Security, and Submission Gate workflows for dependency head `153a624`.
+- Replaced the outdated walkthrough with a 338-word, judge-oriented demonstration script timed safely below three minutes.
 
 ## Live Acceptance Test
 
@@ -48,7 +51,8 @@ An exact 5,000-word capacity project was also verified on the public application
 
 - Runtime credentials exist only as Cloudflare Worker secrets and are not stored in Git.
 - The local machine currently runs Node.js 24.14.0 while the repository requests Node.js 24.18.0 or later. Local checks pass with a warning and hosted CI uses the pinned compatible runtime.
-- Production Worker version: `3cc22e46-b4a0-431a-8d79-77fd931a9807`.
+- Production Worker version: `634defff-c7cd-49a5-b540-02ded7950153`.
+- A post-deployment public-browser smoke test completed a connected audience read with 3 evidence-backed questions, 1 clear signal, the expected Llama 3.3 70B model label, and zero application console errors.
 
 ## Next Owner Task
 

@@ -2,11 +2,11 @@
 
 ## Current Production Release
 
-- Date verified: 2026-07-22
+- Date verified: 2026-07-27
 - Worker: `ghost-audience`
 - Custom domain: `https://audience.grimnej.com`
 - Retained Workers development URL: `https://ghost-audience.ginejneupane123.workers.dev`
-- Cloudflare Worker version: `3cc22e46-b4a0-431a-8d79-77fd931a9807`
+- Cloudflare Worker version: `634defff-c7cd-49a5-b540-02ded7950153`
 - Provider mode: live with automatic continuity
 - Primary model: IBM watsonx.ai `meta-llama/llama-3-3-70b-instruct`
 - Continuity model: Cloudflare Workers AI `@cf/meta/llama-3.1-8b-instruct-fast`
@@ -27,8 +27,8 @@
 
 ## Verification Completed
 
-- Full repository quality gate passed: placeholder and request-key scans, Biome, TypeScript, dependency-boundary and dead-code checks, plus 72 TypeScript unit and integration tests.
-- Studio coverage passed at 90.95% statements, 80.21% branches, 90.41% functions, and 94.17% lines.
+- Full repository quality gate passed: placeholder and request-key scans, Biome, TypeScript, dependency-boundary and dead-code checks, plus 97 TypeScript unit and integration tests.
+- Studio coverage passed at 90.13% statements, 80.53% branches, 88.23% functions, and 92.64% lines.
 - The 16-test browser matrix passed across Chromium, Firefox, WebKit, and mobile Chromium, including automated accessibility checks.
 - `GET /api/v1/health` and `GET /api/v1/capabilities` returned HTTP 200 over the custom domain.
 - Capabilities reported the live watsonx.ai provider and `meta-llama/llama-3-3-70b-instruct` catalog capability.
@@ -41,6 +41,9 @@
 - GitHub Actions passed CI run `29654775644`, Security run `29654775634`, and Submission Gate run `29654775713` for release correction commit `beda893`.
 - The hosted Submission Gate reached the preview Worker without Cloudflare credentials and passed the complete browser matrix using local fixture bindings.
 - Reliability head `b6e9ef6` passed CI run `29904638974`, Security run `29904639008`, and Submission Gate run `29904638672` after the long-input fixes and audited dependency pins.
+- Dependency head `153a624` passed CI run `30265685790`, Security run `30265685676`, and Submission Gate run `30265685716`.
+- The final dependency audit reported zero known vulnerabilities after the React Router 8.3.0 migration and `brace-expansion` 5.0.8 override.
+- A fresh public-browser smoke test loaded the landing page over HTTPS, completed a connected one-section audience read, returned 3 evidence-backed clarity questions and 1 clear signal, and reported zero application console errors.
 
 ## Source Commits In This Release
 
@@ -56,3 +59,5 @@
 - `37342d1` - continue reads past the primary model budget.
 - `fe38eb0` - cover token budget continuity.
 - `b6e9ef6` - patch audited transitive dependencies.
+- `ec1d957` - craft the three-minute hackathon demonstration script.
+- `153a624` - resolve newly published dependency advisories.

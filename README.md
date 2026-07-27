@@ -210,7 +210,7 @@ pnpm --filter @ghost-audience/studio run test:e2e
 
 Ghost Audience is live at [audience.grimnej.com](https://audience.grimnej.com).
 
-Verified on 2026-07-18: 72 TypeScript unit and integration tests pass. 16 browser tests across Chromium, Firefox, WebKit, and mobile Chromium pass. Studio test coverage is at 90.95% statements, 80.21% branches, and 94.17% lines. GitHub Actions CI, Security, and Submission Gate workflows all passed for release commit `beda893`.
+Verified on 2026-07-27: 97 TypeScript unit and integration tests pass. 16 browser tests across Chromium, Firefox, WebKit, and mobile Chromium pass. Studio test coverage is at 90.13% statements, 80.53% branches, and 92.64% lines. The dependency audit reports zero known vulnerabilities, and GitHub Actions CI, Security, and Submission Gate workflows all passed for release commit `153a624`.
 
 A live end-to-end acceptance test using a 504-word narrative produced 6 questions, 4 clarity risks, and 2 clear audience signals — with zero console errors and full persistence after a page reload.
 
