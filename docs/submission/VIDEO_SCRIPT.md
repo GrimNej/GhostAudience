@@ -1,10 +1,11 @@
 # Ghost Audience Hackathon Demo Video
 
-Target runtime: 2 minutes 50 seconds
+Target runtime: 2 minutes 55 seconds
 
 Hard limit: 3 minutes
 
-Format: English narration with burned-in captions
+Format: Voiceover-ready 1080p edit with burned-in proof overlays. Add captions after
+the final voiceover is recorded.
 
 Primary demo: the completed live Iron Crag audience read
 
@@ -140,7 +141,7 @@ The video should make five judging points clear:
 
 **On screen**
 
-- Show genuine IBM Bob evidence for the specific tasks named in the narration.
+- Show the live Method and evidence page.
 - Cut to the repository architecture graphic.
 - Overlay: `IBM watsonx.ai | Llama 3.3 70B`.
 - Overlay: `97 automated tests | Live at audience.grimnej.com`.
@@ -148,10 +149,10 @@ The video should make five judging points clear:
 
 **Narration**
 
-> IBM Bob helped build Ghost Audience across [real tasks shown on screen]. At runtime,
-> IBM watsonx.ai uses Llama 3.3 70B as the primary audience model. A Cloudflare Worker
-> protects credentials and validates responses. This deployed product is backed by
-> ninety-seven automated tests and a verified five-thousand-word audience read.
+> At runtime, IBM watsonx.ai uses Llama 3.3 70B as the primary audience model. A
+> Cloudflare Worker protects credentials, rate-limits requests, and validates
+> structured responses. This deployed product is backed by ninety-seven automated
+> tests and a verified five-thousand-word audience read.
 
 ### 2:42 to 2:55 | Impact and Close
 
