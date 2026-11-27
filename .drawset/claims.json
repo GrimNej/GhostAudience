@@ -1,0 +1,76 @@
+[
+  {
+    "id": "k-no-hindsight",
+    "claim": "Only the current section and the audience state so far reach the model",
+    "file": "apps/studio/src/features/analysis/domain/build-step-input.ts",
+    "anchor": "FORBIDDEN_REQUEST_KEYS",
+    "components": [
+      "studio",
+      "worker"
+    ]
+  },
+  {
+    "id": "k-evidence",
+    "claim": "Every finding pins to a quote that really sits at the offsets it claims",
+    "file": "packages/domain/src/evidence.ts",
+    "anchor": "validateEvidenceSpan",
+    "components": [
+      "domain"
+    ]
+  },
+  {
+    "id": "k-origin",
+    "claim": "The Worker refuses write calls from another website",
+    "file": "apps/studio/worker/middleware/origin.ts",
+    "anchor": "originMiddleware",
+    "components": [
+      "guard"
+    ]
+  },
+  {
+    "id": "k-rate",
+    "claim": "The Worker counts analysis calls per client in the server database",
+    "file": "apps/studio/worker/middleware/rate-limit.ts",
+    "anchor": "enforceRateLimit",
+    "components": [
+      "guard",
+      "control-db"
+    ]
+  },
+  {
+    "id": "k-local",
+    "claim": "The browser's own database holds the projects and results",
+    "file": "apps/studio/src/infrastructure/db/database.ts",
+    "anchor": "GhostAudienceDatabase",
+    "components": [
+      "local-store"
+    ]
+  },
+  {
+    "id": "k-repair",
+    "claim": "A malformed model answer still produces a usable report",
+    "file": "apps/studio/worker/validation/safe-fallback-step-output.ts",
+    "anchor": "buildSafeFallbackStepOutput",
+    "components": [
+      "worker"
+    ]
+  },
+  {
+    "id": "k-key",
+    "claim": "The watsonx.ai key stays on the Worker and never reaches the browser",
+    "file": "apps/studio/worker/env.ts",
+    "anchor": "WATSONX_API_KEY",
+    "components": [
+      "worker"
+    ]
+  },
+  {
+    "id": "k-claims",
+    "claim": "The Worker rejects model output that promises audience percentages",
+    "file": "apps/studio/worker/validation/forbidden-output.ts",
+    "anchor": "assertNoForbiddenClaims",
+    "components": [
+      "worker"
+    ]
+  }
+]

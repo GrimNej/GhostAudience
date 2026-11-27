@@ -1,0 +1,37 @@
+{
+  "id": "D-14",
+  "area": "Data",
+  "title": "The server database holds only counters",
+  "chose": "Cloudflare D1 for rate limits, token budget, and short-lived idempotency records",
+  "over": [
+    {
+      "name": "Redis",
+      "why": "It would add another service to run for three small tables."
+    },
+    {
+      "name": "Cloudflare KV",
+      "why": "The counters need atomic increments, which KV does not offer."
+    }
+  ],
+  "because": "Only short-lived control data belongs on the server, never the creator's text.",
+  "tradeoff": "D1 needs its own migration files and the Worker can only reach it from the edge.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "control-db"
+  ],
+  "refs": [
+    "migrations/0001_rate_limits.sql",
+    "apps/studio/worker/middleware/rate-limit.ts"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "GHOST_AUDIENCE_FINAL_IMPLEMENTATION_BLUEPRINT_FAQ_VERIFIED.md section 2",
+    "migrations/0001_rate_limits.sql",
+    "apps/studio/worker/middleware/rate-limit.ts"
+  ],
+  "needsConfirm": true
+}

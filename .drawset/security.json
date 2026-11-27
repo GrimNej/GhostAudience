@@ -1,0 +1,74 @@
+{
+  "summary": "",
+  "items": [
+    {
+      "id": "S-1",
+      "title": "The AI key never reaches the browser",
+      "detail": "The watsonx.ai key is a Cloudflare Worker secret, and the browser only ever talks to the Worker.",
+      "status": "ok",
+      "components": [
+        "worker",
+        "studio"
+      ],
+      "provenance": "inferred",
+      "code": [
+        "k-key"
+      ]
+    },
+    {
+      "id": "S-2",
+      "title": "Write calls only from the app's own origin",
+      "detail": "The Worker rejects any write whose origin is not on the allowed list.",
+      "status": "ok",
+      "components": [
+        "guard"
+      ],
+      "provenance": "inferred",
+      "code": [
+        "k-origin"
+      ]
+    },
+    {
+      "id": "S-3",
+      "title": "Rate limits stop a client that asks too often",
+      "detail": "The Worker counts a window limit and a daily limit in D1 against a hashed client identity.",
+      "status": "ok",
+      "components": [
+        "guard",
+        "control-db"
+      ],
+      "provenance": "inferred",
+      "code": [
+        "k-rate"
+      ]
+    },
+    {
+      "id": "S-4",
+      "title": "Creator text is never stored on the server",
+      "detail": "Scripts and results stay in the browser, and the server keeps only counters and short-lived idempotency records.",
+      "status": "ok",
+      "components": [
+        "local-store",
+        "control-db"
+      ],
+      "provenance": "inferred",
+      "code": [
+        "k-local"
+      ]
+    },
+    {
+      "id": "S-5",
+      "title": "The model may not promise audience percentages",
+      "detail": "The Worker rejects model output that claims a probability or a quality score before it can reach the report.",
+      "status": "ok",
+      "components": [
+        "worker",
+        "domain"
+      ],
+      "provenance": "inferred",
+      "code": [
+        "k-claims"
+      ]
+    }
+  ]
+}

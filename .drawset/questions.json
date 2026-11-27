@@ -1,0 +1,21 @@
+[
+  {
+    "id": "Q-1",
+    "question": "Why Llama 3.3 70B on watsonx.ai when the blueprint named Granite?",
+    "context": "The blueprint picked an account-available Granite model, and the README and Worker config use meta-llama/llama-3-3-70b-instruct. No record explains the change.",
+    "options": [
+      "The Granite model was not available on the account",
+      "The blueprint was updated later",
+      "No record of the reason"
+    ]
+  },
+  {
+    "id": "Q-2",
+    "question": "Who holds the IBM watsonx.ai project and the audience.grimnej.com domain?",
+    "context": "The Worker needs a watsonx project id and API key from a real IBM account. The repository does not say who owns it or who else can access it.",
+    "options": [
+      "Only the repository owner",
+      "A shared team account"
+    ]
+  }
+]

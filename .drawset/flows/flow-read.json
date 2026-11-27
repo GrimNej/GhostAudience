@@ -1,0 +1,89 @@
+{
+  "id": "flow-read",
+  "title": "Read the content section by section",
+  "summary": "The creator's text is split into sections, and each section is read on its own until the report is complete.",
+  "participants": [
+    {
+      "id": "studio",
+      "label": "Creator app",
+      "type": "frontend"
+    },
+    {
+      "id": "parser",
+      "label": "Segmenter",
+      "type": "backend"
+    },
+    {
+      "id": "local-store",
+      "label": "Local store",
+      "type": "database"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "type": "backend"
+    },
+    {
+      "id": "watsonx",
+      "label": "IBM watsonx.ai",
+      "type": "external"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Prepare",
+      "steps": [
+        {
+          "from": "studio",
+          "to": "parser",
+          "label": "split into sections"
+        },
+        {
+          "from": "studio",
+          "to": "local-store",
+          "label": "save the script"
+        }
+      ]
+    },
+    {
+      "label": "Read one section",
+      "steps": [
+        {
+          "from": "studio",
+          "to": "worker",
+          "label": "send section and state"
+        },
+        {
+          "from": "worker",
+          "to": "watsonx",
+          "label": "ask the audience model"
+        },
+        {
+          "from": "watsonx",
+          "to": "worker",
+          "label": "answer with evidence"
+        },
+        {
+          "from": "worker",
+          "to": "studio",
+          "label": "return a checked reading"
+        }
+      ]
+    },
+    {
+      "label": "Commit and continue",
+      "steps": [
+        {
+          "from": "studio",
+          "to": "local-store",
+          "label": "commit the section"
+        },
+        {
+          "from": "studio",
+          "to": "worker",
+          "label": "read the next section"
+        }
+      ]
+    }
+  ]
+}

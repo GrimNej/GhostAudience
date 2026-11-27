@@ -1,0 +1,545 @@
+{
+  "components": [
+    {
+      "id": "studio",
+      "place": [
+        1,
+        1
+      ],
+      "label": "Creator workspace",
+      "sublabel": "React 19 and Vite",
+      "type": "frontend",
+      "does": "Takes your text, shows the audience read as it happens, and holds the finished report with its questions, clarity risks, and evidence.",
+      "files": [
+        "apps/studio/src/app/router.tsx",
+        "apps/studio/src/features/analysis/presentation/AnalysisPage.tsx"
+      ],
+      "inside": [
+        {
+          "id": "studio-composer",
+          "label": "Composer",
+          "does": "Takes pasted text or an imported TXT, Markdown, or Fountain file.",
+          "files": [
+            "apps/studio/src/features/script/presentation/ScriptPage.tsx",
+            "apps/studio/src/features/script/presentation/ScriptEditor.tsx"
+          ]
+        },
+        {
+          "id": "studio-analysis",
+          "label": "Analysis run",
+          "does": "Reads the content section by section and can resume a stopped run.",
+          "files": [
+            "apps/studio/src/features/analysis/presentation/AnalysisPage.tsx",
+            "apps/studio/src/features/analysis/presentation/AnalysisProgress.tsx",
+            "apps/studio/src/features/analysis/data/analysis-controller.ts"
+          ]
+        },
+        {
+          "id": "studio-results",
+          "label": "Results workspace",
+          "does": "Shows the questions, the clarity risks, the reaction journey, and what the audience understood.",
+          "files": [
+            "apps/studio/src/features/results/presentation/ResultsPage.tsx",
+            "apps/studio/src/features/report/domain/build-report.ts"
+          ]
+        },
+        {
+          "id": "studio-review",
+          "label": "Projects and review",
+          "does": "Keeps the creator's projects and lets them mark each finding.",
+          "files": [
+            "apps/studio/src/features/project/",
+            "apps/studio/src/features/question-review/",
+            "apps/studio/src/features/intent/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "place": [
+        0,
+        2
+      ],
+      "label": "Request guards",
+      "sublabel": "Worker middleware",
+      "type": "security",
+      "does": "Stops calls that should not happen, such as writes from another website or a browser asking too often.",
+      "files": [
+        "apps/studio/worker/middleware/"
+      ],
+      "inside": [
+        {
+          "id": "guard-origin",
+          "label": "Origin check",
+          "does": "Rejects write calls that do not come from the app's own site.",
+          "files": [
+            "apps/studio/worker/middleware/origin.ts"
+          ]
+        },
+        {
+          "id": "guard-session",
+          "label": "Anonymous session",
+          "does": "Gives each browser a signed cookie so rate limits can follow it.",
+          "files": [
+            "apps/studio/worker/middleware/anonymous-session.ts"
+          ]
+        },
+        {
+          "id": "guard-rate",
+          "label": "Rate limit",
+          "does": "Counts analysis calls per client and stops the ones over the limit.",
+          "files": [
+            "apps/studio/worker/middleware/rate-limit.ts"
+          ]
+        },
+        {
+          "id": "guard-bound",
+          "label": "Headers and body limit",
+          "does": "Adds security headers and caps how much text one request may carry.",
+          "files": [
+            "apps/studio/worker/middleware/security-headers.ts",
+            "apps/studio/worker/middleware/body-limit.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "place": [
+        1,
+        2
+      ],
+      "label": "Analysis gateway",
+      "sublabel": "Cloudflare Worker and Hono",
+      "type": "backend",
+      "does": "Runs the audience read for one section at a time. It keeps the AI key on the server and hands back only a checked reading.",
+      "files": [
+        "apps/studio/worker/index.ts",
+        "apps/studio/worker/api/analysis-step.ts"
+      ],
+      "inside": [
+        {
+          "id": "worker-routes",
+          "label": "Gateway routes",
+          "does": "Answers the health, capabilities, step, and finalize calls.",
+          "files": [
+            "apps/studio/worker/index.ts",
+            "apps/studio/worker/api/",
+            "apps/studio/worker/env.ts",
+            "apps/studio/worker/errors.ts"
+          ]
+        },
+        {
+          "id": "worker-providers",
+          "label": "Model providers",
+          "does": "Calls watsonx.ai, falls back to Workers AI, or replays fixtures.",
+          "files": [
+            "apps/studio/worker/providers/"
+          ]
+        },
+        {
+          "id": "worker-prompts",
+          "label": "Prompt versions",
+          "does": "Holds the versioned prompts that tell the model to read like an audience.",
+          "files": [
+            "apps/studio/worker/prompts/"
+          ]
+        },
+        {
+          "id": "worker-validation",
+          "label": "Output validation",
+          "does": "Rejects a reading whose quotes do not match your words, and repairs broken answers.",
+          "files": [
+            "apps/studio/worker/validation/"
+          ]
+        },
+        {
+          "id": "worker-budget",
+          "label": "Budget and idempotency",
+          "does": "Stops live runs before the monthly allowance runs out and never asks the model twice.",
+          "files": [
+            "apps/studio/worker/budget/",
+            "apps/studio/worker/idempotency/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watsonx",
+      "place": [
+        1,
+        3
+      ],
+      "label": "IBM watsonx.ai",
+      "sublabel": "Llama 3.3 70B Instruct",
+      "type": "external",
+      "does": "Reads each section as a first-time audience would and answers with questions and exact quotes.",
+      "files": [
+        "apps/studio/worker/providers/watsonx/"
+      ],
+      "inside": []
+    },
+    {
+      "id": "continuity",
+      "place": [
+        1,
+        4
+      ],
+      "label": "Workers AI fallback",
+      "sublabel": "Llama 3.1 8B Fast",
+      "type": "external",
+      "does": "Takes over the same request when IBM is slow or unavailable, so the run never ends empty.",
+      "files": [
+        "apps/studio/worker/providers/cloudflare/"
+      ],
+      "inside": []
+    },
+    {
+      "id": "local-store",
+      "place": [
+        2,
+        1
+      ],
+      "label": "Local project store",
+      "sublabel": "IndexedDB through Dexie",
+      "type": "database",
+      "does": "Keeps your scripts, runs, questions, and reviews in your own browser. Nothing is stored on a server.",
+      "files": [
+        "apps/studio/src/infrastructure/db/",
+        "apps/studio/src/infrastructure/storage/"
+      ],
+      "inside": [
+        {
+          "id": "store-schema",
+          "label": "Project database",
+          "does": "Defines the tables that hold scripts, runs, questions, and events.",
+          "files": [
+            "apps/studio/src/infrastructure/db/database.ts",
+            "apps/studio/src/infrastructure/db/records.ts"
+          ]
+        },
+        {
+          "id": "store-repos",
+          "label": "Repositories",
+          "does": "Reads and writes projects, runs, questions, and reviews.",
+          "files": [
+            "apps/studio/src/infrastructure/db/project-repository.ts",
+            "apps/studio/src/infrastructure/db/run-repository.ts",
+            "apps/studio/src/infrastructure/db/workspace-read-repository.ts"
+          ]
+        },
+        {
+          "id": "store-lock",
+          "label": "Run lock",
+          "does": "Keeps two browser tabs from writing the same run at once.",
+          "files": [
+            "apps/studio/src/infrastructure/locks/run-lock.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parser",
+      "place": [
+        2,
+        2
+      ],
+      "label": "Text segmentation",
+      "sublabel": "packages/parser",
+      "type": "backend",
+      "does": "Cuts your text into ordered reading sections and hashes them, so every run reads the same text the same way.",
+      "files": [
+        "packages/parser/src/"
+      ],
+      "inside": [
+        {
+          "id": "parser-segments",
+          "label": "Segmentation",
+          "does": "Splits the text into ordered sections of about 550 words.",
+          "files": [
+            "packages/parser/src/segment.ts",
+            "packages/parser/src/parse.ts"
+          ]
+        },
+        {
+          "id": "parser-normalize",
+          "label": "Normalizer",
+          "does": "Cleans line endings and spacing so the same text always segments the same way.",
+          "files": [
+            "packages/parser/src/normalize.ts"
+          ]
+        },
+        {
+          "id": "parser-fountain",
+          "label": "Fountain reader",
+          "does": "Reads screenplay formatting so scene breaks become section breaks.",
+          "files": [
+            "packages/parser/src/fountain.ts",
+            "packages/parser/src/structure.ts"
+          ]
+        },
+        {
+          "id": "parser-hash",
+          "label": "Content hash",
+          "does": "Hashes the script and its sections so a run always knows what it read.",
+          "files": [
+            "packages/parser/src/hash.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "place": [
+        2,
+        3
+      ],
+      "label": "Audience rules",
+      "sublabel": "packages/domain",
+      "type": "backend",
+      "does": "Decides what the audience can know, ask, and resolve after each section. It refuses any claim your words do not back.",
+      "files": [
+        "packages/domain/src/audience-state.ts",
+        "packages/domain/src/evidence.ts",
+        "packages/domain/src/questions.ts"
+      ],
+      "inside": [
+        {
+          "id": "domain-state",
+          "label": "Audience state",
+          "does": "Tracks what the audience knows, assumes, and asks after each section.",
+          "files": [
+            "packages/domain/src/audience-state.ts",
+            "packages/domain/src/compact-state.ts"
+          ]
+        },
+        {
+          "id": "domain-evidence",
+          "label": "Evidence check",
+          "does": "Confirms every quote really sits at the offsets it claims.",
+          "files": [
+            "packages/domain/src/evidence.ts"
+          ]
+        },
+        {
+          "id": "domain-questions",
+          "label": "Question lifecycle",
+          "does": "Opens and closes audience questions as the read continues.",
+          "files": [
+            "packages/domain/src/questions.ts",
+            "packages/domain/src/transition.ts"
+          ]
+        },
+        {
+          "id": "domain-replay",
+          "label": "Replay",
+          "does": "Rebuilds the audience state from the stored event log.",
+          "files": [
+            "packages/domain/src/replay.ts",
+            "packages/domain/src/knowledge-events.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contracts",
+      "place": [
+        2,
+        4
+      ],
+      "label": "Shared contracts",
+      "sublabel": "Zod schemas",
+      "type": "backend",
+      "does": "Defines the shape of every request and answer once, so the browser and the Worker agree on what a valid read looks like.",
+      "files": [
+        "packages/contracts/src/"
+      ],
+      "inside": [
+        {
+          "id": "contracts-step",
+          "label": "Step contract",
+          "does": "Defines what a valid section request and its answer look like.",
+          "files": [
+            "packages/contracts/src/step-analysis.ts",
+            "packages/contracts/src/api.ts"
+          ]
+        },
+        {
+          "id": "contracts-final",
+          "label": "Finalize contract",
+          "does": "Defines the shape of the finished run.",
+          "files": [
+            "packages/contracts/src/api/finalize-run.ts"
+          ]
+        },
+        {
+          "id": "contracts-domain",
+          "label": "Domain contracts",
+          "does": "Shares the intent and question summary types between both sides.",
+          "files": [
+            "packages/contracts/src/domain/",
+            "packages/contracts/src/common.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-db",
+      "place": [
+        0,
+        3
+      ],
+      "label": "Control database",
+      "sublabel": "Cloudflare D1",
+      "type": "database",
+      "does": "Holds only the counters the server needs, such as rate limits, the monthly token budget, and short-lived answers to repeated calls.",
+      "files": [
+        "migrations/0001_rate_limits.sql",
+        "apps/studio/worker/idempotency/"
+      ],
+      "inside": [
+        {
+          "id": "control-buckets",
+          "label": "Rate limit buckets",
+          "does": "Counts analysis calls per client in fixed windows.",
+          "files": [
+            "migrations/0001_rate_limits.sql"
+          ]
+        },
+        {
+          "id": "control-idempotency",
+          "label": "Provider idempotency",
+          "does": "Stores the answer for a repeated call so the Worker asks the model once.",
+          "files": [
+            "migrations/0001_rate_limits.sql",
+            "apps/studio/worker/idempotency/provider-idempotency.ts"
+          ]
+        },
+        {
+          "id": "control-budget",
+          "label": "Monthly token budget",
+          "does": "Keeps the month's token use under the allowance.",
+          "files": [
+            "migrations/0001_rate_limits.sql",
+            "apps/studio/worker/budget/token-budget.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "place": [
+        0,
+        4
+      ],
+      "label": "Evaluation harness",
+      "sublabel": "Python and pytest",
+      "type": "backend",
+      "does": "Scores a run against a known good fixture and fails the build when the audience read breaks one of its rules.",
+      "files": [
+        "tools/evaluation/",
+        "tools/repository/"
+      ],
+      "inside": [
+        {
+          "id": "eval-metrics",
+          "label": "Quality metrics",
+          "does": "Measures whether the expected questions opened and the forbidden ones stayed closed.",
+          "files": [
+            "tools/evaluation/src/ghost_audience_eval/metrics.py"
+          ]
+        },
+        {
+          "id": "eval-gates",
+          "label": "Release gates",
+          "does": "Turns the metrics into pass or fail rules for a release.",
+          "files": [
+            "tools/evaluation/src/ghost_audience_eval/gates.py"
+          ]
+        },
+        {
+          "id": "eval-cli",
+          "label": "Command line",
+          "does": "Runs the evaluation over recorded runs from the terminal.",
+          "files": [
+            "tools/evaluation/src/ghost_audience_eval/cli.py"
+          ]
+        },
+        {
+          "id": "eval-repo",
+          "label": "Repository checks",
+          "does": "Keeps placeholders, future keys, and fixture manifests honest.",
+          "files": [
+            "tools/repository/"
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-studio-worker",
+      "from": "studio",
+      "to": "worker",
+      "label": "HTTPS /api/v1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-studio-local-store",
+      "from": "studio",
+      "to": "local-store",
+      "label": "IndexedDB",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-studio-parser",
+      "from": "studio",
+      "to": "parser",
+      "label": "segment text",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-guard-worker",
+      "from": "guard",
+      "to": "worker",
+      "label": "guards",
+      "variant": "security"
+    },
+    {
+      "id": "c-worker-watsonx",
+      "from": "worker",
+      "to": "watsonx",
+      "label": "watsonx.ai API",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-worker-continuity",
+      "from": "worker",
+      "to": "continuity",
+      "label": "fallback read",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-worker-domain",
+      "from": "worker",
+      "to": "domain",
+      "label": "state rules",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-worker-control-db",
+      "from": "worker",
+      "to": "control-db",
+      "label": "D1 SQL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-parser-domain",
+      "from": "parser",
+      "to": "domain",
+      "label": "section ids",
+      "variant": "emphasis"
+    }
+  ]
+}

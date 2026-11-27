@@ -1,0 +1,38 @@
+{
+  "id": "D-10",
+  "area": "AI",
+  "title": "IBM watsonx.ai with Llama 3.3 70B as the primary audience model",
+  "chose": "IBM watsonx.ai Runtime Lite running meta-llama/llama-3-3-70b-instruct",
+  "over": [
+    {
+      "name": "Cloudflare Workers AI only",
+      "why": "It is simpler but leaves the product without a real IBM runtime integration."
+    },
+    {
+      "name": "A model API from another vendor",
+      "why": "It adds a paid dependency outside the zero-dollar budget."
+    }
+  ],
+  "because": "The project needed a real IBM runtime integration that still fits the free allowance.",
+  "tradeoff": "watsonx.ai can be slow or unavailable, so the Worker needs a fallback and a token budget.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "watsonx",
+    "worker"
+  ],
+  "refs": [
+    "apps/studio/worker/providers/watsonx/watsonx-provider.ts",
+    "apps/studio/wrangler.jsonc"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md \"Built with IBM\"",
+    "apps/studio/wrangler.jsonc",
+    "GHOST_AUDIENCE_FINAL_IMPLEMENTATION_BLUEPRINT_FAQ_VERIFIED.md section 2"
+  ],
+  "needsConfirm": true
+}

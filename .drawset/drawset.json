@@ -1,0 +1,20 @@
+{
+  "drawset": 1,
+  "project": {
+    "id": "ghostaudience",
+    "name": "GhostAudience",
+    "tagline": "Meet your audience before you present, publish, or perform.",
+    "summary": "Ghost Audience reads your speech, story, or article the way a stranger would, section by section. It tells you the questions they will ask before you are in the room. Your text stays in your browser, and a Cloudflare Worker calls IBM watsonx.ai so your AI credentials never reach the browser.",
+    "drawsetSince": "2026-11-28"
+  },
+  "settings": {
+    "brief": true,
+    "nudge": {
+      "enabled": true,
+      "threshold": 4
+    },
+    "build": {
+      "browserCheck": "on-demand"
+    }
+  }
+}

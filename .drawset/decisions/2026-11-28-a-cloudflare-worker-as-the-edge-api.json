@@ -1,0 +1,38 @@
+{
+  "id": "D-07",
+  "area": "Infra",
+  "title": "A Cloudflare Worker as the edge API",
+  "chose": "Cloudflare Worker with Hono",
+  "over": [
+    {
+      "name": "An always-on Node server",
+      "why": "It would keep running and costing money for a product with no paid infrastructure."
+    },
+    {
+      "name": "A Vercel function",
+      "why": "It would not reach the Cloudflare Workers AI binding used for the fallback."
+    }
+  ],
+  "because": "The Worker hides the IBM credentials and applies quotas without an always-on paid server.",
+  "tradeoff": "Worker limits and D1 give less control over state and long-running work.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "worker",
+    "guard"
+  ],
+  "refs": [
+    "apps/studio/worker/index.ts",
+    "apps/studio/wrangler.jsonc"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "GHOST_AUDIENCE_FINAL_IMPLEMENTATION_BLUEPRINT_FAQ_VERIFIED.md section 2",
+    "apps/studio/worker/index.ts",
+    "docs/DEPLOYMENT.md"
+  ],
+  "needsConfirm": true
+}

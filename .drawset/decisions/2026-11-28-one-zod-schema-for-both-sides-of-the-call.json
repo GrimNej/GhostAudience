@@ -1,0 +1,38 @@
+{
+  "id": "D-06",
+  "area": "Architecture",
+  "title": "One Zod schema for both sides of the call",
+  "chose": "Shared Zod contracts in packages/contracts",
+  "over": [
+    {
+      "name": "Hand-written types on each side",
+      "why": "The browser and the Worker would drift apart quietly."
+    },
+    {
+      "name": "GraphQL",
+      "why": "The call surface is four routes and did not need a schema language."
+    }
+  ],
+  "because": "The browser and the Worker check one runtime schema, so they catch a bad request before it reaches the model.",
+  "tradeoff": "Both sides must keep a shared package in step.",
+  "reversibility": "medium",
+  "status": "superseded",
+  "provenance": "recorded",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "contracts"
+  ],
+  "refs": [
+    "packages/contracts/src/step-analysis.ts",
+    "packages/contracts/src/api.ts"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "GHOST_AUDIENCE_FINAL_IMPLEMENTATION_BLUEPRINT_FAQ_VERIFIED.md section 2",
+    "packages/contracts/src/api.ts",
+    "apps/studio/worker/api/analysis-step.ts"
+  ],
+  "confirmedBy": "Claude Code",
+  "supersededBy": "D-11"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "D-03",
+  "area": "Data",
+  "title": "Projects and results stay in the browser",
+  "chose": "IndexedDB through Dexie",
+  "over": [
+    {
+      "name": "A server database",
+      "why": "It turns the product into something with accounts and stored creator content."
+    },
+    {
+      "name": "localStorage",
+      "why": "It cannot hold the run state and commit one section atomically."
+    }
+  ],
+  "because": "The product promise says scripts and results never leave the browser, so the product needs no account and no server storage.",
+  "tradeoff": "One browser holds the data, and clearing that browser clears the data.",
+  "reversibility": "hard",
+  "status": "superseded",
+  "provenance": "recorded",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "local-store",
+    "studio"
+  ],
+  "refs": [
+    "apps/studio/src/infrastructure/db/database.ts",
+    "apps/studio/src/features/analysis/data/analysis-controller.ts"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md \"Privacy\"",
+    "GHOST_AUDIENCE_FINAL_IMPLEMENTATION_BLUEPRINT_FAQ_VERIFIED.md section 2",
+    "apps/studio/src/infrastructure/db/database.ts"
+  ],
+  "confirmedBy": "Claude Code",
+  "supersededBy": "D-12"
+}

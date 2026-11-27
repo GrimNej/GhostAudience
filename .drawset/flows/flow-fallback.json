@@ -1,0 +1,59 @@
+{
+  "id": "flow-fallback",
+  "title": "Keep going when IBM is slow",
+  "summary": "When the primary model cannot answer in time, the Worker sends the same request to the Workers AI model instead.",
+  "participants": [
+    {
+      "id": "worker",
+      "label": "Worker",
+      "type": "backend"
+    },
+    {
+      "id": "watsonx",
+      "label": "IBM watsonx.ai",
+      "type": "external"
+    },
+    {
+      "id": "continuity",
+      "label": "Workers AI",
+      "type": "external"
+    },
+    {
+      "id": "studio",
+      "label": "Creator app",
+      "type": "frontend"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Primary attempt",
+      "steps": [
+        {
+          "from": "worker",
+          "to": "watsonx",
+          "label": "ask with a 15s window"
+        }
+      ]
+    },
+    {
+      "label": "Continuity",
+      "steps": [
+        {
+          "from": "worker",
+          "to": "continuity",
+          "label": "ask the same prompt"
+        },
+        {
+          "from": "continuity",
+          "to": "worker",
+          "label": "answer as the audience"
+        },
+        {
+          "from": "worker",
+          "to": "studio",
+          "label": "return with a warning"
+        }
+      ]
+    }
+  ]
+}

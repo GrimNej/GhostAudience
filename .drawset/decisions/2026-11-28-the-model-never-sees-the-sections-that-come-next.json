@@ -1,0 +1,40 @@
+{
+  "id": "D-05",
+  "area": "Product",
+  "title": "The model never sees the sections that come next",
+  "chose": "Each section is read with only the section itself and the audience state so far",
+  "over": [
+    {
+      "name": "Send the whole script and ask for a report",
+      "why": "The model would judge the opening with the ending already in mind."
+    },
+    {
+      "name": "Send the next section as context",
+      "why": "The audience does not know the next section either."
+    }
+  ],
+  "because": "A real audience cannot know how the piece ends while reading the beginning, and that is exactly what the product promises to model.",
+  "tradeoff": "The model works with less context, so it asks more basic questions and the state needs a short summary.",
+  "reversibility": "hard",
+  "status": "superseded",
+  "provenance": "recorded",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "studio",
+    "worker",
+    "domain"
+  ],
+  "refs": [
+    "apps/studio/src/features/analysis/domain/build-step-input.ts",
+    "packages/parser/tests/no-future-hash.test.ts"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md \"The no-hindsight guarantee\"",
+    "GHOST_AUDIENCE_FINAL_IMPLEMENTATION_BLUEPRINT_FAQ_VERIFIED.md section 1.2",
+    "apps/studio/src/features/analysis/domain/build-step-input.ts"
+  ],
+  "confirmedBy": "Claude Code",
+  "supersededBy": "D-13"
+}

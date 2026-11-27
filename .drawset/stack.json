@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cloudflare-workers",
+    "why": "The Worker hides the AI key and applies quotas without a server that costs money to keep running.",
+    "alternatives": [
+      "An always-on Node server",
+      "A serverless function on another host"
+    ]
+  },
+  {
+    "id": "hono",
+    "why": "Hono gives the four gateway routes one small typed app that runs on the edge.",
+    "alternatives": [
+      "Express on a Node server",
+      "A hand-written fetch router"
+    ]
+  },
+  {
+    "id": "react",
+    "why": "A static local-first workspace needs no server rendering, and React keeps the screens easy to test.",
+    "alternatives": [
+      "A server-rendered app",
+      "A no-library build of the pages"
+    ]
+  },
+  {
+    "id": "zod",
+    "why": "The browser and the Worker check one Zod schema at runtime.",
+    "alternatives": [
+      "Hand-written types on each side",
+      "GraphQL"
+    ]
+  },
+  {
+    "id": "playwright",
+    "why": "The browser tests run the real Worker and the real local database, so they prove the demo path works.",
+    "alternatives": [
+      "Unit tests only",
+      "A manual browser check"
+    ]
+  }
+]

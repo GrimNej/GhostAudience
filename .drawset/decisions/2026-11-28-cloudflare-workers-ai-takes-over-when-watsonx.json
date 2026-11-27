@@ -1,0 +1,38 @@
+{
+  "id": "D-08",
+  "area": "Backend",
+  "title": "Cloudflare Workers AI takes over when watsonx.ai fails",
+  "chose": "Cloudflare Workers AI with Llama 3.1 8B Fast as the continuity model",
+  "over": [
+    {
+      "name": "Return an error to the creator",
+      "why": "It would leave the creator with a failed run and no report."
+    },
+    {
+      "name": "Wait and retry watsonx.ai only",
+      "why": "It would block the read for as long as the outage lasts."
+    }
+  ],
+  "because": "The product contract says a creator must not finish a successful run with an empty or unusable report.",
+  "tradeoff": "The fallback model is weaker, so a section can read differently from the others.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "continuity",
+    "worker"
+  ],
+  "refs": [
+    "apps/studio/worker/providers/watsonx/watsonx-provider.ts",
+    "apps/studio/worker/providers/cloudflare/cloudflare-ai-client.ts"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "docs/PRODUCT_CONTRACT.md \"Reliability Rule\"",
+    "docs/PROJECT_STATUS.md \"Completed\"",
+    "apps/studio/worker/providers/watsonx/watsonx-provider.ts"
+  ],
+  "needsConfirm": true
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "R-1",
+    "severity": "high",
+    "title": "The primary model can be slow or unavailable",
+    "mitigation": "A 15 second window, then the Workers AI continuity model takes over with the same prompt. The technical details show a warning.",
+    "components": [
+      "watsonx",
+      "continuity",
+      "worker"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-2",
+    "severity": "medium",
+    "title": "A run can stop when the tab closes",
+    "mitigation": "Completed sections stay committed and the Analysis screen offers a resume action that continues from the first unfinished section.",
+    "components": [
+      "studio",
+      "local-store"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-3",
+    "severity": "medium",
+    "title": "The model can answer in a broken format",
+    "mitigation": "One repair attempt, then a safe fallback that salvages the question text and fills gaps with questions derived from the section itself.",
+    "components": [
+      "worker"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-4",
+    "severity": "low",
+    "title": "Model generated identifiers can collide in the browser database",
+    "mitigation": "The browser derives internal identifiers from the run, the section ordinal, and the position instead of taking them from the model.",
+    "components": [
+      "studio",
+      "local-store"
+    ],
+    "provenance": "inferred"
+  }
+]

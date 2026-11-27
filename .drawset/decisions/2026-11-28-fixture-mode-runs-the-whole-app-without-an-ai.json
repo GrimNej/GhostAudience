@@ -1,0 +1,37 @@
+{
+  "id": "D-09",
+  "area": "Product",
+  "title": "Fixture mode runs the whole app without an AI key",
+  "chose": "A validated fixture provider as a first-class provider mode",
+  "over": [
+    {
+      "name": "Require live credentials for the demo",
+      "why": "A reviewer without a key would see nothing at all."
+    },
+    {
+      "name": "A static mock of the screens",
+      "why": "It would not exercise the real run, validation, and report path."
+    }
+  ],
+  "because": "A demo must not depend on live quota or network.",
+  "tradeoff": "Fixture mode needs its own provider and its own tests to stay in step with the live path.",
+  "reversibility": "easy",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "worker"
+  ],
+  "refs": [
+    "apps/studio/worker/providers/fixture/fixture-provider.ts",
+    "apps/studio/worker/index.ts"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "GHOST_AUDIENCE_FINAL_IMPLEMENTATION_BLUEPRINT_FAQ_VERIFIED.md section 2",
+    "apps/studio/worker/providers/fixture/fixture-provider.ts",
+    "apps/studio/wrangler.jsonc"
+  ],
+  "needsConfirm": true
+}
