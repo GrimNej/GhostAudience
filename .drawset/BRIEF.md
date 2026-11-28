@@ -1,4 +1,4 @@
-Drawset brief, GhostAudience (built 01:11, 404575b). Meet your audience before you present, publish, or perform.
+Drawset brief, GhostAudience (built 01:11, c37ebcc). Meet your audience before you present, publish, or perform.
 Stack: Lucide Icons, React 19, React Router 8, Zod 4, Cloudflare, Cloudflare Workers 4, GitHub Actions, Renovate, HonoJS 4, Playwright, and 8 more.
 Parts: studio, guard, worker, watsonx, continuity, local-store, parser, domain, contracts, control-db, evaluation. Main flows: keep going when IBM is slow, read the content section by section.
 Open question Q-1: why Llama 3.3 70B on watsonx.ai when the blueprint named Granite? (1 more open)
